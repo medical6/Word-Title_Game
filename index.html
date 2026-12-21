@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letter Quilt</title>
+<meta name="claude:search" content="Letter Quilt is a single-player crossword tile word game against a computer opponent. The player builds words on a board, wins 24 levels across four difficulties, sews a colourful quilt block for each win and collects trophies. Plum background with yellow letter tiles. No chat, other players or ads.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b2a5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1>Letter Quilt</h1>
+    <p id="tagline">Win a level, sew a block.</p>
+  </header>
+  <button id="go" class="main"></button>
+  <section id="quilt" aria-label="Levels"></section>
+  <section id="shelf">
+    <h2>Trophies</h2><p id="trophycount"></p>
+    <ul id="trophies"></ul>
+  </section>
+  <section id="styles">
+    <h2>Tile colours</h2>
+    <div id="stylelist"></div>
+  </section>
+  <section id="record">
+    <h2>Your record</h2>
+    <dl id="stats"></dl>
+  </section>
+  <footer>
+    <button id="openhelp">How to play</button>
+    <button id="openset">Settings</button>
+    <p>Just you and the computer. No other players, no messages, no ads.</p>
+  </footer>
+</main>
+
+<main id="play" hidden>
+  <div id="bar">
+    <button id="back" aria-label="Back to the quilt"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="p0" class="player"><span class="face"></span><span><b>You</b><i id="s0">0</i></span></div>
+    <div id="p1" class="player"><span class="face"></span><span><b id="n1"></b><i id="s1">0</i></span></div>
+    <button id="more" aria-label="Game details"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </div>
+  <p id="msg" role="status"></p>
+  <div id="frame"><div id="board" role="group" aria-label="Board"></div></div>
+  <div id="rack" role="group" aria-label="Your tiles"></div>
+  <div id="acts">
+    <button id="mix">Shuffle</button>
+    <button id="swap">Swap</button>
+    <button id="hint">Hint</button>
+    <button id="submit" class="main">Play</button>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgt"><div id="dlgb"></div></dialog>
+<div id="ghost" hidden></div>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
